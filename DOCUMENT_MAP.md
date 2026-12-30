@@ -1,0 +1,60 @@
+# Document dependency map
+
+Each rule has exactly one owning document. Others reference it; they do not restate it.
+
+## Authority
+
+| rule | owner | referenced by |
+|---|---|---|
+| the research cycle | BUG_BOUNTY_RESEARCH_OS | all |
+| control validity (four conditions) | CONTROL_FRAMEWORK | OS, EVIDENCE_ENGINEERING, CHECKLIST, FALSE_POSITIVE |
+| identity vs session vs principal | CONTROL_FRAMEWORK | AUTHORIZATION_RESEARCH, EVIDENCE_ENGINEERING |
+| confidence labels | EVIDENCE_ENGINEERING | CONTROL_FRAMEWORK, FALSE_POSITIVE, HYPOTHESIS_ENGINE |
+| evidence record schema (25 fields) | EVIDENCE_ENGINEERING | BENCHMARK_DESIGN, REGRESSION_CHECKLIST |
+| three-surface model | CAPABILITY_ROUTER | COVERAGE_MODEL, OS, CHECKLIST |
+| prioritisation, gates, weighting | HYPOTHESIS_ENGINE | COVERAGE_MODEL, CHECKLIST |
+| family coverage conditions | COVERAGE_MODEL | AUTHORIZATION_RESEARCH, CHECKLIST |
+| per-class methods | VULNERABILITY_METHODOLOGIES | AUTHORIZATION, BUSINESS_LOGIC |
+| vulnerability / mitigation / design | FALSE_POSITIVE_ELIMINATION | VULNERABILITY_METHODOLOGIES, all reporting |
+| capability limits | CAPABILITY_GAPS | CAPABILITY_ROUTER, VULNERABILITY_METHODOLOGIES |
+| submission bar | BUG_BOUNTY_RESEARCH_OS rule 10 | CHECKLIST |
+| metric definitions | BENCHMARK_DESIGN | BENCHMARK_RESULTS, BLIND_BENCHMARK_RESULTS |
+| blind procedure | BLIND_BENCHMARK_DESIGN | BLIND_BENCHMARK_RESULTS |
+
+## Document list (26)
+
+**History** - CHANGELOG, REVISION_2_1_AUDIT, REVISION_2_2_AUDIT, REVISION_2_2_CHANGELOG, CRITICAL_REVIEW
+
+**Method** - BUG_BOUNTY_RESEARCH_OS, HYPOTHESIS_ENGINE, CONTROL_FRAMEWORK, COVERAGE_MODEL,
+INTELLIGENCE_LOOP, VULNERABILITY_METHODOLOGIES, AUTHORIZATION_RESEARCH, BUSINESS_LOGIC_RESEARCH
+
+**Evidence** - EVIDENCE_ENGINEERING, FALSE_POSITIVE_ELIMINATION, RESEARCH_MEMORY_INDEX
+
+**Capability** - CAPABILITY_ROUTER, CAPABILITY_GAPS
+
+**Process** - RESEARCH_CHECKLIST, REGRESSION_CHECKLIST, DOCUMENT_MAP
+
+**Enforcement** - code/rules.py, code/regression_tests.py, EVIDENCE_SCHEMA_VALIDATION,
+REGRESSION_TEST_RESULTS, BENCHMARK_CONFUSION_MATRIX, INDEPENDENT_BENCHMARK_PLAN
+
+**Benchmark** - BENCHMARK_DESIGN, BENCHMARK_RESULTS, BENCHMARK_SOURCE_AUDIT,
+BLIND_BENCHMARK_DESIGN, BLIND_BENCHMARK_RESULTS
+
+## Change propagation
+
+| if this changes | re-read and update |
+|---|---|
+| CONTROL_FRAMEWORK | OS rule 4, EVIDENCE_ENGINEERING, CHECKLIST, FALSE_POSITIVE, REGRESSION |
+| CAPABILITY_ROUTER surfaces | COVERAGE_MODEL, OS, CHECKLIST |
+| HYPOTHESIS_ENGINE | COVERAGE_MODEL, CHECKLIST |
+| COVERAGE_MODEL | AUTHORIZATION_RESEARCH, CHECKLIST, per-program ledgers |
+| VULNERABILITY_METHODOLOGIES | CAPABILITY_GAPS, FALSE_POSITIVE |
+| EVIDENCE_ENGINEERING schema | BENCHMARK_DESIGN, REGRESSION_CHECKLIST |
+| BENCHMARK_DESIGN metrics | BENCHMARK_RESULTS, BLIND_BENCHMARK_RESULTS |
+
+## Known duplication, kept deliberately
+
+- The vulnerability / mitigation / design distinction appears in FALSE_POSITIVE_ELIMINATION and
+  in the methodology index. It is the most load-bearing distinction in the set.
+- The evidence-channel table appears in VULNERABILITY_METHODOLOGIES (prescriptive) and
+  CAPABILITY_GAPS (reachability). They must be kept in sync; a change to one requires the other.
